@@ -16,10 +16,18 @@ export default function CommandClock() {
     function tick() {
       const current = new Date()
       setNow(current)
-      timer = window.setTimeout(tick, 1000 - current.getMilliseconds())
+      if (!document.hidden) timer = window.setTimeout(tick, 1000 - current.getMilliseconds())
+    }
+    function sync() {
+      window.clearTimeout(timer)
+      tick()
     }
     tick()
-    return () => window.clearTimeout(timer)
+    document.addEventListener('visibilitychange', sync)
+    return () => {
+      document.removeEventListener('visibilitychange', sync)
+      window.clearTimeout(timer)
+    }
   }, [])
 
   const utc = now.toISOString()

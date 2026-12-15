@@ -140,10 +140,10 @@
   grid-template-columns:var(--label-width) 1fr;
   column-gap:10px;
   padding:.5em 0;
-  font-size:clamp(14px,2.42cqw,21px);
+  font-size:clamp(15px,2.42cqw,21px);
   background:linear-gradient(90deg,var(--line) var(--label-width),transparent var(--label-width) calc(var(--label-width) + 10px),var(--line) 0) bottom/100% 1px no-repeat;
 }
-.summary dt {font:var(--type);text-transform:uppercase;letter-spacing:.075em;font-size:clamp(11px,1.85cqw,15px);color:var(--hud)}
+.summary dt {font:var(--type);text-transform:uppercase;letter-spacing:.055em;font-size:clamp(12px,1.85cqw,15px);color:var(--hud)}
 .summary dd {color:#d3d7cf}
 .geo {
   position:relative;
@@ -307,7 +307,7 @@
 }
 @media(max-width:650px) {
   .subject-visual {height:min(99vw,55svh);min-height:min(92vw,400px)}
-  .intel-rail {top:10%;bottom:14%;width:24%;font-size:10px}
+  .intel-rail {top:10%;bottom:14%;width:28%;font-size:11px}
   .mobile-shortcuts {display:flex;grid-column:1/-1;justify-content:space-between;border-block:1px solid var(--line)}
   .mobile-shortcuts a {display:flex;align-items:center;justify-content:center;flex:1;min-height:44px;color:var(--hud);font:var(--type);text-transform:uppercase;letter-spacing:.05em}
   .mobile-shortcuts a:is(:hover,:focus-visible) {background:var(--olive);color:var(--bright)}
@@ -319,7 +319,7 @@
   .file-label {font-size:11px;gap:7px;letter-spacing:.08em}
   .nameplate h1 {font-size:18cqw}
   .designation {font-size:clamp(11px,3.45cqw,18px);padding:.45em .25em;letter-spacing:.08em}
-  .coordinates {font-size:10px;line-height:1.25;padding:.25em .45em}
+  .coordinates {font-size:11px;line-height:1.25;padding:.2em .36em}
   .lock {width:24%}
   .map-credit {bottom:32px}
   .map-tools button {height:32px;width:34px}
@@ -341,7 +341,7 @@
   .nameplate h1 {-webkit-text-fill-color:currentColor}
 }
 @media(prefers-reduced-motion:no-preference) {
-  .portrait img {animation:expose .65s ease-out both}
+  body:has(.sequence.phase-4) .portrait img {animation:expose .55s ease-out both}
   .registration {animation:register .92s .35s both}
   .frame path {stroke-dasharray:1;animation:draw-guide .45s .28s ease-out both}
   .frame {animation:register 1.1s .28s both}

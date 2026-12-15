@@ -12,7 +12,7 @@
       <stop offset=".94" stop-color="#0e1514"/><stop offset="1" stop-color="#394039"/>
     </linearGradient>
     <linearGradient id="board" x2=".25" y2="1">
-      <stop stop-color="#445449"/><stop offset=".48" stop-color="#27372f"/><stop offset="1" stop-color="#16241e"/>
+      <stop stop-color="#526359"/><stop offset=".48" stop-color="#27372f"/><stop offset="1" stop-color="#122019"/>
     </linearGradient>
     <linearGradient id="cap" x1=".2" y1="0" x2=".72" y2="1">
       <stop stop-color="#77867c"/><stop offset=".25" stop-color="#b0bbad"/>
@@ -102,7 +102,10 @@
   <path d="M189 162 302 223H338L451 162" stroke="#070c0a" stroke-width="3"/>
   <use href="#lid" fill="url(#metal)" stroke="#dee1d4" stroke-width="1.5"/>
   <use href="#lid" transform="translate(16 7) scale(.95)" fill="url(#cap)" stroke="#68746c"/>
-  <use href="#lid" fill="url(#brush)" opacity=".09"/>
+  <use href="#lid" fill="url(#brush)" opacity=".075"/>
+  <path d="M189 145 302 206H338L451 145" stroke="#f8fdeb" stroke-width="1.7"/>
+  <path d="M193 150 302 209H338L447 150" stroke="#080f0a" stroke-width="1.5"/>
+  <path d="M152 185 305 267H335L488 185" stroke="#aab9a3" stroke-width="1.4"/>
   <g transform="matrix(1 .53 -1 .53 320 136)" fill="#2a332c">
     <path d="M-48 -51H-33L-48 -36Z"/>
     <path transform="translate(-48 -14)" d="M0 0H16V7H6V12H16V29H0V22H10V18H0ZM20 0H36V7H26V12H36V29H20V22H30V18H20ZM40 12H51V18H40ZM55 0H71V29H55ZM61 6V23H65V6ZM75 0H91V29H75ZM81 6V23H85V6ZM95 3 104 0V29H98V7L95 8Z" fill-rule="evenodd"/>

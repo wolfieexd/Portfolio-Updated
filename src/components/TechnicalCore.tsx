@@ -9,7 +9,8 @@ export default function TechnicalCore({active, hovered}: {active:number; hovered
     <defs>
       <g id="module-port">
         <path d="M-17 -6 -9 -12H9L17 -6V6L9 12H-9L-17 6Z" stroke="#8b9786" strokeWidth="1.5" fill="#0a100d"/>
-        <path d="M-10 -5H9V5H-10Z" fill="currentColor"/>
+        <path d="M-11 -6H11V6H-11Z" fill="#101713" stroke="#516052"/>
+        <path d="M-9 -4H-4V4H-9ZM-2 -4H2V4H-2ZM4 -4H9V4H4Z" fill="currentColor"/>
       </g>
     </defs>
     <image href="/ss001-module.svg" width="640" height="390"/>
@@ -18,7 +19,9 @@ export default function TechnicalCore({active, hovered}: {active:number; hovered
         const index = side*terminals.length + port
         const state = index === active ? 'connected' : index === hovered ? 'probing' : ''
         return <g className={'terminal '+state} key={port}>
+          <path className="trace" d={route}/>
           <path className="lead" d={route} pathLength="1"/>
+          {state==='connected' && <path className="signal-path" d={route} pathLength="1"/>}
           <use href="#module-port" transform={`translate(${left} ${top}) scale(.83)`}/>
         </g>
       })}

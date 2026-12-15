@@ -79,19 +79,25 @@ export default function Sequence({ finish, reveal, sound, toggleSound }: Props) 
         current = next
         setStep(next)
       }
-      if (current < 4) atlas?.draw(elapsed)
-      frame = requestAnimationFrame(tick)
+      if (current < 4) {
+        atlas?.draw(elapsed)
+        frame = requestAnimationFrame(tick)
+      }
     }
+    const settle = window.setTimeout(() => {
+      if (current === 4) setStep(5)
+    }, cues.briefing)
     if (atlas) {
       frame = requestAnimationFrame(tick)
     } else {
       setStep(5)
       reveal()
     }
-    const safety = window.setTimeout(finish, atlas ? cues.end+200 : cues.end-cues.file)
+    const safety = window.setTimeout(finish, atlas ? cues.end : cues.end-cues.file)
     reduced.addEventListener('change',finish)
     return () => {
       cancelAnimationFrame(frame)
+      window.clearTimeout(settle)
       window.clearTimeout(safety)
       reduced.removeEventListener('change',finish)
       atlas?.dispose()

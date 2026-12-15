@@ -62,7 +62,7 @@ export function createAtlas(canvas: HTMLCanvasElement) {
   const small = window.innerWidth < 800 || Math.min(innerWidth,innerHeight) < 500
   const images = new Map<string, HTMLImageElement>()
   const pending = new Set<HTMLImageElement>()
-  const queue = ['earth', ...regions.map(region => region[0])]
+  const queue = ['earth', ...regions.map(region => region[0]).filter(name => !small || name!=='metro')]
   const batches = [0, cues.globe, cues.orbit, cues.map, cues.region - 450]
   let compact = small
   let disposed = false
@@ -128,7 +128,7 @@ export function createAtlas(canvas: HTMLCanvasElement) {
   function draw(time: number) {
     if (!context || disposed || time<cues.globe) return
     requestLayers(time)
-    if (!resized && !dirty && time-previousTime<(small ? 30 : 15)) return
+    if (!resized && time-previousTime<(small ? 30 : 15)) return
     if (!dirty && !resized && previousTime>=cues.lock) return
     if (resized) resize()
     if (!width || !height) return

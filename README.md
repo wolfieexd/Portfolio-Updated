@@ -9,8 +9,9 @@ Use Node.js 22.14+ and npm. Install with `npm ci`, then start `npm run dev`. Run
 ## Interface
 
 - The introduction runs once per tab session. Skip it with Escape or the visible button. A direct section link bypasses it. Reduced motion skips autoplay and uses a static replay.
-- The header index links to all ten sections. The speaker toggles synthesized interface sounds. Audio starts off.
-- Project links: `/#projects/qutemail`, `/#projects/target-recognition`, `/#projects/sentineliq` and `/#projects/cerberus`. The evidence viewer supports +/− to zoom, 0 to reset, left/right to change images at fit size, and Escape to close.
+- The header Index (Ctrl/Command + K) searches sections, projects, résumé actions and social links. Use arrows to navigate, Enter to follow a result and Escape to close. The speaker toggles synthesized interface sounds. Audio starts off.
+- Project links: `/#projects/qutemail`, `/#projects/target-recognition`, `/#projects/sentineliq` and `/#projects/cerberus`. The evidence viewer supports pinch or +/− to zoom, dragging to pan, 0 to reset, left/right to change images at fit size, and Escape to close. Each new image decodes before replacing the previous frame.
+- The Qualification Record groups education, credentials and honors without changing their individual anchors. Only include issuer names, dates and certificate links when supported by source documents.
 - The résumé opens in a native dialog with a WebP preview and separate open and download links. The public copy omits the private phone number and category-specific exam rank. Keep the PDF and preview in sync.
 - The contact form uses the existing Web3Forms public access key and honeypot. Only a successful API response opens the confirmation page. On error, a mailto link carries the draft. Do not enter private API secrets into client code.
 

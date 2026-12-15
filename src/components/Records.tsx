@@ -29,34 +29,32 @@ function Dossier() {
 export default function Records() {
   return <>
     <PersonnelArchive/>
-    <Module index={5}>
-      <div className="academic">
-        <div><p className="label">2023–2027 · Ramapuram campus</p>
-          <h3>B.Tech in Computer Science and Engineering</h3>
-          <p>SRM Institute of Science and Technology</p>
-        </div>
-        <div className="grade"><span className="label">CGPA</span>8.61</div>
+    <div className="qualifications" role="group" aria-labelledby="qualification-title">
+      <div className="shell">
+        <h2 id="qualification-title">Qualification record</h2>
+        <Module index={5}>
+          <div className="academic">
+            <div>
+              <h3>B.Tech in Computer Science and Engineering</h3>
+              <p>SRM Institute of Science and Technology</p>
+              <p className="label">2023–2027 · Ramapuram campus</p>
+            </div>
+            <div className="grade"><span className="label">CGPA</span>8.61</div>
+          </div>
+        </Module>
+        <Module index={6}>
+          <ul className="credentials">
+            {['Certified Red Team Operations Management (CRTOM)', 'ISO/IEC 27001:2022 Lead Auditor'].map(title =>
+              <li key={title}><FileText size={23} strokeWidth={1.5} aria-hidden="true"/>{title}</li>)}
+          </ul>
+          <a className="credential-source row" href={resume} target="_blank" rel="noreferrer">View in résumé <ArrowUpRight size={15}/></a>
+        </Module>
+        <Module index={7}>
+          <ol className="honors">{awards.map(([year,name,detail]) =>
+            <li key={name}><span className="label">{year}</span><div><h3>{name}</h3><p>{detail}</p></div></li>)}</ol>
+        </Module>
       </div>
-    </Module>
-    <Module index={6}>
-      <ul className="credentials">
-        {['Certified Red Team Operations Management (CRTOM)', 'ISO/IEC 27001:2022 Lead Auditor'].map(title =>
-          <li key={title}>
-            <svg viewBox="0 0 40 48" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true">
-              <path d="M10 31 6 45l8-4 4 5 2-11 3 11 4-5 7 4-4-14" fill="var(--olive)"/>
-              <path d="m20 2 7 3 7 1 1 6 3 7-3 6-1 6-7 1-7 4-7-4-7-1-1-6-3-6 3-7 1-6 7-1Z"/>
-              <circle cx="20" cy="19" r="12"/>
-              <path d="m13 19 5 5 9-10" strokeWidth="2.2"/>
-            </svg>
-            {title}
-          </li>)}
-      </ul>
-      <a className="credential-source row" href={resume} target="_blank" rel="noreferrer">View in résumé <ArrowUpRight size={15}/></a>
-    </Module>
-    <Module index={7}>
-      <ul className="honors">{awards.map(([year,name,detail]) =>
-        <li key={name}><span className="label">{year}</span><h3>{name}</h3><p>{detail}</p></li>)}</ul>
-    </Module>
+    </div>
     <Dossier/>
   </>
 }

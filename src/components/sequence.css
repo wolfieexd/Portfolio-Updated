@@ -89,7 +89,7 @@
   .atlas-caption {bottom:max(11%,78px);padding:5px 12px}
   .atlas-caption h2 {font-size:min(8.6vw,46px)}
   .atlas-caption .label {font-size:11px}
-  .atlas-credit {font-size:10px}
+  .atlas-credit {font-size:11px}
 }
 @media(max-width:570px) {
   .sequence .command-clock {position:absolute;right:var(--space);top:calc(100% + 8px);color:var(--bright);text-shadow:0 1px 3px var(--carbon)}

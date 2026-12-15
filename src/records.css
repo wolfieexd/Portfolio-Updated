@@ -18,48 +18,64 @@
 .record dt,.record figcaption {color:var(--muted)}
 .record dl>div {display:grid;grid-template-columns:38% 1fr;align-items:baseline;border-bottom:1px solid var(--line);padding:.48em 0}
 .record dd {color:var(--white)}
-#education,#credentials,#honors,#resume,#contact {
+#resume,#contact {
   padding-block:clamp(32px,3.1vw,66px);
   font-size:clamp(16px,1.08vw,21px);
 }
-:is(#education,#credentials,#honors,#resume,#contact) .shell {
+:is(#resume,#contact) .shell {
   grid-template-columns:26% minmax(0,1fr);
   gap:4%;
 }
-:is(#education,#credentials,#honors,#resume,#contact) h2 {
+:is(#resume,#contact) h2 {
   font-size:clamp(32px,2.65vw,54px);
   max-width:none;
   line-height:1;
 }
+.qualifications {background:linear-gradient(115deg,#101812,var(--carbon) 70%);border-top:1px solid var(--line);padding-block:clamp(32px,3.4vw,72px)}
+.qualifications>.shell {display:grid;grid-template-columns:minmax(0,38fr) minmax(0,56fr);gap:0 6%}
+#qualification-title {grid-column:1/-1;display:flex;align-items:center;gap:24px;margin-bottom:.6em;font-size:clamp(30px,3.25vw,65px)}
+#qualification-title::after {content:'';height:8px;flex:1;background:repeating-linear-gradient(-55deg,var(--line) 0 2px,transparent 2px 6px)}
+.qualifications .record {font-size:clamp(16px,1.1vw,21px);padding:1.5em 0 0;border-top:1px solid #55634f}
+.qualifications .record .shell {display:block;margin:0}
+.qualifications .module-heading {position:static;margin:0 0 1em}
+.qualifications .module-heading .label {margin-bottom:.55em;color:var(--hud)}
+.qualifications .module-heading h2 {font-size:clamp(25px,2.05vw,42px);max-width:none}
+#education {grid-column:1/-1;padding-block:1.65em;margin-bottom:1.75em;border-block:1px solid var(--field);background:linear-gradient(90deg,#1d2a20,#101713 83%,#1e2920)}
+#education .shell {display:grid;grid-template-columns:27% minmax(0,1fr);align-items:center;gap:2%;padding-inline:2.2%}
+#education .module-heading {align-self:center;margin:0}
 .academic,.grade,.credentials li,.honors li,.contact .links a {display:grid;align-items:center}
-.academic {grid-template-columns:1fr auto;gap:2em}
+.academic {grid-template-columns:1fr auto;gap:1.5em}
 .academic .label,.honors .label,.dossier .label,.credential-source {color:var(--hud)}
-.academic h3 {margin:.34em 0;font-size:clamp(21px,1.6vw,32px);text-wrap:balance}
+.academic h3 {font-size:clamp(20px,1.62vw,32px);text-wrap:balance}
+.academic p {margin-top:.28em}
+.academic .label {margin-top:.7em}
 .grade {
   align-content:center;
-  border-left:1px solid var(--line);
-  padding-left:.65em;
-  font:700 clamp(46px,3.9vw,82px)/1.08 Barlow,sans-serif;
+  border-left:1px solid var(--field);
+  padding-inline:.5em .12em;
+  font:700 clamp(54px,5vw,96px)/1 Barlow,sans-serif;
+  font-variant-numeric:tabular-nums;
   color:var(--bright);
 }
 .grade .label {letter-spacing:.16em}
 .credentials,.honors {margin:0;padding:0;list-style:none}
-.credentials {display:grid;grid-template-columns:1fr 1fr;gap:4%}
-.credentials li {
-  grid-template-columns:auto 1fr;
-  gap:1em;
-  color:var(--bright);
-  line-height:1.42;
-  text-wrap:balance;
+.credentials li {grid-template-columns:auto 1fr;gap:1em;color:var(--bright);border-bottom:1px solid var(--line);padding:1em 0;line-height:1.45;text-wrap:balance}
+.credentials li:first-child {padding-top:0}
+.credentials svg {color:var(--hud)}
+.credential-source {width:fit-content;gap:6px;min-height:44px;margin-top:.6em;font-size:clamp(15px,1vw,18px)}
+.honors li {grid-template-columns:8em 1fr;align-items:baseline;position:relative;padding:0 0 1em 1.25em}
+.honors li:last-child {padding-bottom:0}
+.honors li::before,.honors li::after {content:'';position:absolute;top:.55em;left:0}
+.honors li:not(:last-child)::before {height:100%;width:1px;background:var(--line)}
+.honors li::after {width:7px;height:7px;transform:translate(-3px,-2px);background:var(--hud)}
+.honors .label {font-size:clamp(12px,.92vw,16px);font-variant-numeric:tabular-nums}
+.honors h3 {font-size:1.12em;text-wrap:balance}
+.honors p {margin-top:.18em;font-size:.97em;text-wrap:pretty}
+@media(max-width:960px) {
+  #education .shell {display:block;padding-inline:1.2em}
+  #education .module-heading {margin-bottom:1.1em}
+  .honors li {grid-template-columns:1fr;gap:.3em}
 }
-.credentials li+li {border-left:1px solid var(--line);padding-left:8%}
-.credentials svg {width:clamp(30px,2.35vw,52px);color:var(--hud)}
-.credential-source {width:fit-content;gap:6px;min-height:42px;margin-top:.8em;font-size:clamp(14px,.95vw,17px)}
-.honors li {grid-template-columns:16% 33% 1fr;gap:3%;padding:.94em 0;border-bottom:1px solid var(--line)}
-.honors li:first-child {border-top:1px solid var(--line)}
-.honors .label {font-size:clamp(12px,.85vw,15px);font-variant-numeric:tabular-nums}
-.honors h3 {font-size:1.08em;text-wrap:balance}
-.honors p {font-size:.96em;text-wrap:pretty}
 #resume {background:linear-gradient(110deg,#121c16,#0b100d)}
 #resume .shell {align-items:center}
 #resume .module-heading {align-self:center}
@@ -87,6 +103,10 @@
 .contact form {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 20px}
 .contact label {font:var(--type);font-size:clamp(12px,.85vw,15px);color:var(--hud);letter-spacing:.08em;text-transform:uppercase}
 .contact label:last-of-type,.contact [role=status] {grid-column:1/-1}
+.email-channel {display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;border-bottom:1px solid var(--line)}
+.contact .email-channel a {grid-template-columns:auto 1fr;border:0}
+.email-channel .square:hover {background:var(--olive)}
+.email-channel [role=status] {color:var(--hud);font-size:14px;padding-bottom:8px}
 .contact input:not([hidden]),.contact textarea {
   display:block;
   margin-top:8px;
@@ -103,9 +123,9 @@
 .contact label:focus-within {color:var(--bright)}
 .contact :is(input,textarea):focus {outline:2px solid var(--hud);outline-offset:-1px}
 .contact button {justify-self:start}
-.contact button:disabled {opacity:.7}
+.contact button:disabled {opacity:.7;cursor:wait}
 .contact [role=status]:empty {display:none}
-.contact [role=status]:not(:empty) {border-left:3px solid var(--alert);padding:10px 16px}
+.contact .error {border-left:3px solid var(--alert);padding:10px 16px}
 .contact form a {text-decoration:underline}
 footer {padding:20px 0;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
 #imagery {font-size:12px;line-height:1.6;margin-top:6px}
@@ -113,8 +133,10 @@ footer {padding:20px 0;border-top:1px solid var(--line);font-size:14px;color:var
 footer>a {flex:none;display:flex;align-items:center;min-height:44px;color:var(--hud)}
 @media(prefers-reduced-motion:no-preference) {
   .related,.viewer[open],.index[open] {animation:open-record var(--enter) ease-out both}
-  .record:target .module-heading .label::before {animation:section-mark .36s ease-out both;transform-origin:left}
+  .record.entered .module-heading .label::before,.record.entered .module-heading::after {animation:section-mark .42s ease-out both;transform-origin:left}
+  .record.entered .module-heading h2 {animation:heading-in var(--enter) ease-out both}
 }
+@keyframes heading-in {from{opacity:.65;transform:translateY(4px)}}
 @keyframes open-record {from{clip-path:inset(0 0 100%)}to{clip-path:inset(0)}}
 @keyframes section-mark {from{transform:scaleX(0)}}
 @media(max-width:1200px) {
@@ -129,16 +151,15 @@ footer>a {flex:none;display:flex;align-items:center;min-height:44px;color:var(--
   .module-heading .label {margin-bottom:8px}
 }
 @media(max-width:700px) {
-  .credentials,.contact {display:block}
-  .credentials li {gap:16px}
-  .credentials li+li {border-left:0;padding:17px 0 0;border-top:1px solid var(--line);margin-top:17px}
-  .credential-source {margin-left:46px}
-  .academic {grid-template-columns:1fr;gap:18px}
-  .grade {display:flex;align-items:baseline;gap:12px;padding:0;border:0;font-size:36px}
-  .honors li {grid-template-columns:1fr auto;align-items:baseline;gap:6px 14px}
-  .honors h3 {grid-area:1/1;font-size:18px}
-  .honors .label {grid-area:1/2;font-size:11px}
-  .honors p {grid-column:1/-1;color:#b5bcb2}
+  .qualifications>.shell,.contact {display:block}
+  #qualification-title {gap:12px;font-size:clamp(28px,7.8vw,36px)}
+  .qualifications .record {padding-top:1.35em}
+  #education {padding-block:1.2em;margin-bottom:0}
+  #education .shell {padding-inline:1em}
+  #credentials {border-top:0;padding-bottom:1em}
+  .academic {grid-template-columns:1fr;gap:16px}
+  .grade {display:flex;align-items:baseline;gap:12px;padding:12px 0 0;border:0;border-top:1px solid var(--line);font-size:40px}
+  .honors {padding-left:4px}
   .dossier,footer.row {align-items:start;flex-direction:column}
   .dossier .calls {display:grid;width:100%;grid-template-columns:1fr 1fr}
   .dossier .action {padding-inline:5px;gap:6px}

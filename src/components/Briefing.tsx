@@ -55,7 +55,7 @@ function Chennai() {
   const [failed, setFailed] = useState(false)
   return <div className="geo" role="group" aria-label="Chennai satellite image">
     {!failed && <img src="/atlas-city-small.webp" srcSet="/atlas-city-small.webp 1094w, /atlas-city.webp 1920w"
-      sizes="(max-width:960px) 65vw, 33vw" width="1094" height="684" alt="Archived satellite view of the Chennai coastline"
+      sizes="(max-width:960px) 65vw, 33vw" width="1094" height="684" alt="Archived satellite view of the Chennai coastline" decoding="async" fetchPriority="low"
       onError={() => setFailed(true)} style={{transform:'scale('+zoomLevels[zoom]+')'}}/>}
     <div className="map-grid"/>
     <div className="coordinates">13.0827° N<br/>80.2707° E</div>

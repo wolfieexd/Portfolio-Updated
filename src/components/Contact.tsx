@@ -1,7 +1,31 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react'
-import { ArrowUpRight, Github, Linkedin, Mail, Send } from 'lucide-react'
+import { ArrowUpRight, Check, Copy, Github, Linkedin, Mail, Send } from 'lucide-react'
 import { email, github, linkedin } from '../data'
 import Module from './Module'
+
+function EmailChannel() {
+  const [message, announce] = useState('')
+  useEffect(() => {
+    if (!message) return
+    const timeout = window.setTimeout(() => announce(''), 3200)
+    return () => window.clearTimeout(timeout)
+  }, [message])
+  async function copy() {
+    try {
+      await navigator.clipboard.writeText(email)
+      announce('Email copied')
+    } catch {
+      announce('Select the address to copy it manually.')
+    }
+  }
+  return <div className="email-channel">
+    <a href={'mailto:'+email}><Mail size={18}/>{email}</a>
+    <button type="button" className="square" aria-label="Copy email address" title="Copy email address" onClick={copy}>
+      {message==='Email copied' ? <Check size={17}/> : <Copy size={16}/>}
+    </button>
+    <span role="status">{message}</span>
+  </div>
+}
 
 export default function Contact() {
   const [status, setStatus] = useState<'idle' | 'pending' | 'error'>('idle')
@@ -14,6 +38,13 @@ export default function Contact() {
   async function send(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
     if (pending.current) return
+    for (const field of event.currentTarget.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>('[required]')) {
+      if (!field.value.trim()) {
+        field.setCustomValidity('Please enter more than spaces.')
+        field.reportValidity()
+        return
+      }
+    }
     const data = new FormData(event.currentTarget)
     data.set('subject', 'Portfolio enquiry / Sujan S')
     data.set('access_key', 'c7633e56-8f24-4d1a-8777-b42416432c91')
@@ -43,12 +74,13 @@ export default function Contact() {
       <div className="channels">
         <h3>Contact Sujan S</h3>
         <div className="links">
-          <a href={'mailto:'+email}><Mail size={18}/>{email}<ArrowUpRight size={15}/></a>
+          <EmailChannel/>
           <a href={github}><Github size={18}/>GitHub<ArrowUpRight size={15}/></a>
           <a href={linkedin}><Linkedin size={18}/>LinkedIn<ArrowUpRight size={15}/></a>
         </div>
       </div>
-      <form onSubmit={send} aria-label="Send Sujan a message" onInput={() => {
+      <form onSubmit={send} aria-label="Send Sujan a message" onInput={event => {
+        if (event.target instanceof HTMLInputElement || event.target instanceof HTMLTextAreaElement) event.target.setCustomValidity('')
         if (status==='error') setStatus('idle')
       }}>
         <input type="checkbox" hidden name="botcheck" tabIndex={-1}/>
@@ -56,7 +88,7 @@ export default function Contact() {
         <label>Email address<input name="email" type="email" autoComplete="email" required readOnly={status==='pending'} maxLength={254}/></label>
         <label>Message<textarea name="message" rows={4} required readOnly={status==='pending'} maxLength={4000}/></label>
         <button className="action primary" disabled={status==='pending'}><Send size={17}/>{status==='pending' ? 'Sending…' : 'Send message'}</button>
-        <div role="status">{status==='error' && <>Delivery unconfirmed. Try again or <a href={draft}>open your email app</a>.</>}</div>
+        <div role="status" className={status==='pending' ? 'visually-hidden' : status}>{status==='pending' && 'Sending your message…'}{status==='error' && <>Delivery unconfirmed. Try again or <a href={draft}>open your email app</a>.</>}</div>
       </form>
     </div>
   </Module>

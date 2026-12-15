@@ -17,7 +17,9 @@
   .inspection-strip ul:has(li:nth-child(8)) {display:grid;grid-template-columns:repeat(4,1fr)}
 }
 .die-art {display:block;width:100%;overflow:visible}
-.terminal {color:#637365;transition:color var(--quick)}
+.terminal {color:#788879;transition:color var(--quick)}
+.trace {stroke:#080d0b;stroke-width:5}
+.signal-path {stroke:#f8ffe6;stroke-width:3.4;stroke-dasharray:.18 1;opacity:0}
 .lead {stroke:currentColor;stroke-width:1.6}
 .terminal.connected {color:#d0ebae}
 .connected .lead {stroke-width:3}
@@ -62,11 +64,15 @@
 #skills .skill-index dl>div {grid-template-columns:27% 1fr;gap:3%;font-size:.93em}
 @media(prefers-reduced-motion:no-preference) {
   .assembled .die-art image {animation:seat-module .45s cubic-bezier(.2,.7,.22,1) both}
-  .bus path:last-child,.connected .lead {animation:connect .26s ease-out both;stroke-dasharray:1}
+  .bus path:last-child {animation:connect .26s ease-out both;stroke-dasharray:1}
+  .signal-path {animation:propagate .38s ease-out}
+  .connected use {animation:engage-port .44s ease-out}
   .inspection-strip li {animation:engage .22s both}
 }
 @keyframes seat-module {from{transform:translateY(-6px);opacity:.35}}
 @keyframes connect {from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes propagate {from{stroke-dashoffset:.18;opacity:1}80%{opacity:1}to{stroke-dashoffset:-1;opacity:0}}
+@keyframes engage-port {0%,50%{color:#778b70}75%{color:#fff}}
 @keyframes engage {from{opacity:0;transform:translateY(4px)}}
 @media(max-width:1150px) {
   .socket {padding:9px;gap:10px}
@@ -75,7 +81,7 @@
 @media(max-width:900px) {
   .loadout {grid-template-columns:30% 40% 30%;margin-block:22px}
   .socket {font-size:14px;min-height:60px;padding:7px;gap:8px}
-  .socket small {font-size:10px}
+  .socket small {font-size:11px}
   .socket>svg {width:24px}
   .inspection-strip {grid-template-columns:30% 1fr;min-height:165px}
 }
@@ -83,12 +89,12 @@
   #skills .module-heading,#experience .module-heading {display:block;margin-bottom:12px}
   #skills .module-heading .label,#experience .module-heading .label {margin-bottom:5px}
   .loadout {grid-template-columns:1fr 24px 1fr;grid-template-rows:auto repeat(3,1fr);row-gap:6px;margin:0 auto 18px}
-  .processor {grid-area:1/1/2/4;width:min(100%,405px);justify-self:center}
+  .processor {grid-area:1/1/2/4;width:min(100%,405px,39svh);justify-self:center}
   .loadout .socket {height:100%;padding:8px 6px}
   .socket:nth-of-type(3n+1) {grid-row:2}
   .socket:nth-of-type(3n+2) {grid-row:3}
   .socket:nth-of-type(3n) {grid-row:4}
-  .lead {display:none}
+  .lead,.trace,.signal-path {display:none}
   .bus {display:block;grid-area:2/2/5/3;width:100%;height:100%;position:absolute}
   .processor::after {content:'';position:absolute;left:50%;top:92%;bottom:-6px;border-left:2px solid var(--hud);transform:translateX(-1px)}
   .socket::before {border:0;border-bottom:1px solid var(--line)}
@@ -101,7 +107,7 @@
   .skill-index dt {margin-bottom:4px}
 }
 @media(max-width:400px) {
-  .socket {font-size:13px;gap:6px}
+  .socket {font-size:14px;gap:6px}
   .socket>svg {width:20px}
   .inspection-strip ul {min-height:135px}
 }

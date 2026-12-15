@@ -59,14 +59,10 @@ export default function App() {
         if (destination !== location.hash) return
         if (event) flushSync(() => setHash(destination))
         if (destination.startsWith('#projects/')) scrollToProject()
+        else if (id==='education') document.querySelector('.qualifications')?.scrollIntoView()
         else document.getElementById(id)?.scrollIntoView()
       }
-      if (id==='projects' && event && document.startViewTransition &&
-        matchMedia('(prefers-reduced-motion: no-preference)').matches) {
-        document.startViewTransition(update)
-      } else {
-        update()
-      }
+      update()
     }
     navigate()
     window.addEventListener('hashchange', navigate)
@@ -83,7 +79,7 @@ export default function App() {
   return <>
     {playing && <Sequence finish={finish} reveal={reveal} sound={sound} toggleSound={toggleSound}/>}
     <a className="skip action" href="#main">Skip to content</a>
-    <Command replay={replay} playing={playing} sound={sound} toggleSound={toggleSound}/>
+    <Command replay={replay} playing={playing} sound={sound} toggleSound={toggleSound} revisit={revisitProject}/>
     <main id="main" tabIndex={-1} onClick={revisitProject}>
       <Briefing playing={playing && !revealed} selectSkill={selectSkill}/>
       <Assessment/>

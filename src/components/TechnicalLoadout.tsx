@@ -44,13 +44,16 @@ function Network({selection,select}: {selection:number; select:(index:number)=>v
   const [hovered, hover] = useState<number|null>(null)
   function move(event: KeyboardEvent<HTMLDivElement>) {
     const offset: Record<string,number> = {ArrowDown:1,ArrowUp:-1,ArrowLeft:3,ArrowRight:3}
-    if (!offset[event.key]) return
+    if (!offset[event.key] && event.key!=='Home' && event.key!=='End') return
     event.preventDefault()
     const nodes = network.current!.querySelectorAll('button')
     const current = Array.from(nodes).indexOf(event.target as HTMLButtonElement)
-    const target = event.key==='ArrowDown' || event.key==='ArrowUp'
-      ? current-current%3+(current%3+offset[event.key]+3)%3
-      : (current+offset[event.key])%skills.length
+    let target = (current+offset[event.key])%skills.length
+    if (event.key==='Home') target = 0
+    else if (event.key==='End') target = skills.length-1
+    else if (event.key==='ArrowDown' || event.key==='ArrowUp') {
+      target = current-current%3+(current%3+offset[event.key]+3)%3
+    }
     nodes[target].focus()
     select(target)
   }
