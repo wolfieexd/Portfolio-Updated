@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 480" width="1024" height="480" role="img" aria-labelledby="name description">
+  <title id="name">Cerberus vault components</title>
+  <desc id="description">The unlock screen calls the authentication manager, which unwraps the media key and writes audit events. The vault screen receives the storage manager. It uses chunk storage and a SQLite index.</desc>
+  <defs>
+    <pattern id="grid" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="#566260"/></pattern>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5 0 10Z" fill="#a9c3a2"/></marker>
+  </defs>
+  <path fill="#101617" d="M0 0H1024V480H0Z"/>
+  <path fill="url(#grid)" d="M0 0H1024V480H0Z"/>
+  <g font-family="monospace" font-size="19" letter-spacing="2" fill="#99aa9f">
+    <text x="42" y="47">DESKTOP / QT</text><text x="386" y="47">PYTHON CORE</text><text x="746" y="47">SERVICES</text>
+  </g>
+  <g fill="#172120" stroke="#607068" stroke-width="1.5">
+    <path d="M40 121h240v72H40ZM40 312h240v72H40Z"/>
+    <path fill="#202e27" stroke="#97b18b" d="M385 121h265v72H385ZM385 312h265v72H385Z"/>
+    <path d="M745 78h240v65H745ZM745 169h240v65H745ZM745 267h240v65H745ZM745 359h240v65H745Z"/>
+  </g>
+  <g stroke="#a9c3a2" stroke-width="2" fill="none" marker-end="url(#arrow)">
+    <path d="M280 157H383"/><path d="M280 348H383"/>
+    <path d="M650 157H698V110H743"/><path d="M698 157V201H743"/>
+    <path d="M650 348H698V299H743"/><path d="M698 348V391H743"/>
+    <path d="M517 193V310" stroke-dasharray="6 5"/>
+  </g>
+  <g font-size="24" fill="#dde1d6" text-anchor="middle" font-family="Arial,sans-serif">
+    <text x="160" y="165">Unlock screen</text><text x="160" y="356">Vault screen</text>
+    <text x="517" y="165">Auth manager</text><text x="517" y="356">Storage manager</text>
+    <text x="865" y="119">Key manager</text><text x="865" y="210">Audit logger</text>
+    <text x="865" y="308">Chunk manager</text><text x="865" y="400">Vault database</text>
+  </g>
+  <text x="535" y="259" font-size="18" font-family="monospace" fill="#aecaa3">on success</text>
+</svg>

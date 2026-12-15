@@ -1,0 +1,107 @@
+#skills,#experience {padding-block:clamp(26px,2.7vw,52px)}
+#skills .shell,#experience .shell {display:block}
+#skills .module-heading,#experience .module-heading {position:static;display:flex;align-items:center;gap:1.2em;margin-bottom:1.2em}
+#skills .module-heading .label,#experience .module-heading .label {margin:0;white-space:nowrap}
+#skills h2,#experience h2 {font-size:clamp(28px,2.4vw,46px);max-width:none}
+#skills .module-heading::after,#experience .module-heading::after {content:'';height:1px;background:var(--line);flex:1}
+#skills {background:radial-gradient(ellipse 46% 52% at 48% 40%,#202922,transparent),#0b0f0d}
+.loadout {
+  position:relative;display:grid;grid-template-columns:27% 46% 27%;grid-template-rows:repeat(3,1fr);
+  align-items:center;isolation:isolate;max-width:1800px;margin:auto;
+}
+.processor {grid-area:1/2/4/3;position:relative;aspect-ratio:640/390;width:100%}
+.socket:focus-visible,.file-tabs button:focus-visible {outline:2px solid var(--hud);outline-offset:-3px}
+.bus {display:none}
+.paired-mark {display:flex;gap:2px}
+@media(min-width:1151px) {
+  .inspection-strip ul:has(li:nth-child(8)) {display:grid;grid-template-columns:repeat(4,1fr)}
+}
+.die-art {display:block;width:100%;overflow:visible}
+.terminal {color:#637365;transition:color var(--quick)}
+.lead {stroke:currentColor;stroke-width:1.6}
+.terminal.connected {color:#d0ebae}
+.connected .lead {stroke-width:3}
+.terminal.probing {color:var(--white)}
+.socket {
+  position:relative;text-align:left;padding:.62em .95em;gap:1em;line-height:1.23;
+  min-width:0;color:var(--white);font-size:clamp(15px,1.35vw,25px);min-height:clamp(66px,5.7vw,106px);
+}
+.socket:nth-of-type(-n+3) {grid-column:1}
+.socket:nth-of-type(n+4) {grid-column:3}
+.socket:nth-of-type(3n+1) {grid-row:1}
+.socket:nth-of-type(3n+2) {grid-row:2}
+.socket:nth-of-type(3n) {grid-row:3}
+.socket::before,.socket::after {content:'';position:absolute;pointer-events:none}
+.socket::before {inset:0;border-block:1px solid var(--line)}
+.socket::after {
+  inset:0;border:2px solid var(--hud);opacity:0;transform:scale(.94,.86);
+  mask:linear-gradient(black,black) left top,linear-gradient(black,black) right top,
+    linear-gradient(black,black) left bottom,linear-gradient(black,black) right bottom;
+  mask-size:12px 12px;mask-repeat:no-repeat;
+  transition:transform .22s,opacity .16s;
+}
+.socket small {display:flex;align-items:center;gap:.6em;margin-bottom:.24em;font:var(--type);letter-spacing:.12em;color:var(--muted)}
+.socket>svg {width:clamp(28px,2.65vw,50px);color:#9da696}
+.socket:hover {background:#121a15}
+.socket[aria-pressed=true] {background:#1c281e;color:var(--bright)}
+.socket[aria-pressed=true] small,.socket[aria-pressed=true]>svg {color:#c3dfb2}
+.socket[aria-pressed=true]::after {opacity:1;transform:none}
+.inspection-strip {
+  display:grid;grid-template-columns:27% 1fr;align-items:center;gap:3%;
+  border-block:1px solid #475448;padding:1.1em 0;min-height:clamp(138px,10vw,185px);
+}
+.inspection-strip h3 {font:700 clamp(22px,1.85vw,35px)/1.1 Barlow,sans-serif;text-transform:uppercase}
+.inspection-strip a {display:inline-flex;align-items:center;gap:6px;color:var(--hud);font-size:clamp(14px,1vw,18px);margin-top:6px;min-height:30px}
+.inspection-strip ul {display:flex;gap:1em 1.8em;flex-wrap:wrap;padding:0;margin:0;list-style:none}
+.inspection-strip li {display:flex;align-items:center;gap:.62em;font-size:clamp(15px,1.12vw,21px);color:var(--bright)}
+.tool-mark,.inspection-strip li svg {width:1.6em;height:1.6em;color:#bdcab5;flex:none}
+.tool-mark {background:currentColor;mask: center / contain no-repeat}
+.skill-index summary {display:flex;align-items:center;gap:12px;width:fit-content;font:var(--type);text-transform:uppercase;letter-spacing:.06em;cursor:pointer;min-height:46px;color:var(--hud)}
+.skill-index summary::-webkit-details-marker {display:none}
+.skill-index[open] summary svg {transform:rotate(180deg)}
+#skills .skill-index dl>div {grid-template-columns:27% 1fr;gap:3%;font-size:.93em}
+@media(prefers-reduced-motion:no-preference) {
+  .assembled .die-art image {animation:seat-module .45s cubic-bezier(.2,.7,.22,1) both}
+  .bus path:last-child,.connected .lead {animation:connect .26s ease-out both;stroke-dasharray:1}
+  .inspection-strip li {animation:engage .22s both}
+}
+@keyframes seat-module {from{transform:translateY(-6px);opacity:.35}}
+@keyframes connect {from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes engage {from{opacity:0;transform:translateY(4px)}}
+@media(max-width:1150px) {
+  .socket {padding:9px;gap:10px}
+  .inspection-strip ul {gap:1em 1.35em}
+}
+@media(max-width:900px) {
+  .loadout {grid-template-columns:30% 40% 30%;margin-block:22px}
+  .socket {font-size:14px;min-height:60px;padding:7px;gap:8px}
+  .socket small {font-size:10px}
+  .socket>svg {width:24px}
+  .inspection-strip {grid-template-columns:30% 1fr;min-height:165px}
+}
+@media(max-width:760px) {
+  #skills .module-heading,#experience .module-heading {display:block;margin-bottom:12px}
+  #skills .module-heading .label,#experience .module-heading .label {margin-bottom:5px}
+  .loadout {grid-template-columns:1fr 24px 1fr;grid-template-rows:auto repeat(3,1fr);row-gap:6px;margin:0 auto 18px}
+  .processor {grid-area:1/1/2/4;width:min(100%,405px);justify-self:center}
+  .loadout .socket {height:100%;padding:8px 6px}
+  .socket:nth-of-type(3n+1) {grid-row:2}
+  .socket:nth-of-type(3n+2) {grid-row:3}
+  .socket:nth-of-type(3n) {grid-row:4}
+  .lead {display:none}
+  .bus {display:block;grid-area:2/2/5/3;width:100%;height:100%;position:absolute}
+  .processor::after {content:'';position:absolute;left:50%;top:92%;bottom:-6px;border-left:2px solid var(--hud);transform:translateX(-1px)}
+  .socket::before {border:0;border-bottom:1px solid var(--line)}
+  .inspection-strip {display:block;min-height:0;padding:16px 0}
+  .inspection-strip a {margin-top:0}
+  .inspection-strip ul {display:grid;grid-template-columns:1fr 1fr;gap:12px 9px;margin-top:12px;min-height:125px;align-content:start}
+  .inspection-strip li {font-size:14px;gap:8px;line-height:1.25}
+  .tool-mark,.inspection-strip li svg {width:21px;height:21px}
+  #skills .skill-index dl>div {display:block}
+  .skill-index dt {margin-bottom:4px}
+}
+@media(max-width:400px) {
+  .socket {font-size:13px;gap:6px}
+  .socket>svg {width:20px}
+  .inspection-strip ul {min-height:135px}
+}
