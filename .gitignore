@@ -45,6 +45,15 @@ vite.config.js
 vite.config.d.ts
 
 # local legacy/scratch files
+/.chrome-align-qa*/
+/assets/sujan.png
+/assets/sujan-cinematic.png
+/public/chennai.webp
+/public/relief-mobile.webp
+/public/relief.webp
+/public/sujan-384.webp
+/public/sujan-768.webp
+/public/vision-preview.webp
 /legacy_v1
 /app.js
 /style.css
