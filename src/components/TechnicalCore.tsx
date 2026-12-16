@@ -1,3 +1,5 @@
+import { SubjectId } from '../Personnel'
+
 const terminals = [
   { left: 164, top: 153, route: 'M0 65H64L152 153H164' },
   { left: 105, top: 201, route: 'M0 195H54L60 201H105' },
@@ -13,7 +15,12 @@ export default function TechnicalCore({active, hovered}: {active:number; hovered
         <path d="M-9 -4H-4V4H-9ZM-2 -4H2V4H-2ZM4 -4H9V4H4Z" fill="currentColor"/>
       </g>
     </defs>
-    <image href="/ss001-module.svg" width="640" height="390"/>
+    <g className="module-housing">
+      <image href="/processor-module.svg" width="640" height="390"/>
+      <text transform="matrix(1 .53 -1 .53 320 136)" x="3" y="14" textAnchor="middle"
+        fontFamily="Barlow, sans-serif" fontWeight="700" fontSize="40" fill="#2a332c"
+        textLength="104" lengthAdjust="spacingAndGlyphs"><SubjectId/></text>
+    </g>
     {[0,1].map(side => <g key={side} transform={side ? 'translate(640 0) scale(-1 1)' : undefined}>
       {terminals.map(({left,top,route},port) => {
         const index = side*terminals.length + port

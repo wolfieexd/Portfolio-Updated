@@ -4,14 +4,15 @@ import { SoundButton } from './Command'
 import CommandClock from './CommandClock'
 import { atlasCenter, createAtlas, cues } from './atlas'
 import { playScore } from './score'
+import { SubjectId, useOperationLabel } from '../Personnel'
 import './sequence.css'
 
 const phases = [
-  [0, 'Opening briefing', 'Operation SS-001'],
+  [0, 'Opening briefing'],
   [cues.orbit, 'Geographic archive', 'Indian subcontinent'],
   [cues.region, 'Southern India', 'Tamil Nadu'],
   [cues.city, 'Location', 'Chennai, India'],
-  [cues.file, 'Personnel file', 'SS-001'],
+  [cues.file, 'Personnel file', 'Sujan S'],
   [cues.briefing, 'Subject briefing', 'Sujan S'],
 ] as const
 
@@ -47,6 +48,7 @@ function dockMap(canvas: HTMLCanvasElement) {
 }
 
 export default function Sequence({ finish, reveal, sound, toggleSound }: Props) {
+  const operation = useOperationLabel()
   const modal = useRef<HTMLDialogElement>(null)
   const canvas = useRef<HTMLCanvasElement>(null)
   const start = useRef<number | null>(null)
@@ -110,7 +112,7 @@ export default function Sequence({ finish, reveal, sound, toggleSound }: Props) 
   }, [sound])
 
   return <dialog className={'sequence phase-'+step} ref={modal} onCancel={finish}
-    aria-label="Operation SS-001 introduction" aria-describedby="sequence-description">
+    aria-label={operation+' introduction'} aria-describedby="sequence-description">
     <span id="sequence-description" hidden>From orbit to Chennai, India. Personnel file for Sujan S.</span>
     <div className="atlas-stage" aria-hidden="true">
       <canvas ref={canvas}/>
@@ -118,7 +120,7 @@ export default function Sequence({ finish, reveal, sound, toggleSound }: Props) 
     </div>
     <div className="row between sequence-top">
       <span className="brand row"><img src="/favicon.svg" width="30" height="30" alt=""/>Joint Intelligence Command</span>
-      <span className="module label">Operation SS-001</span>
+      <span className="module label">{step < 4 ? operation : <>Subject ID <SubjectId/></>}</span>
       {step < 4 && <CommandClock/>}
       <div className="tools row">
         <SoundButton sound={sound} toggleSound={toggleSound}/>
@@ -129,7 +131,7 @@ export default function Sequence({ finish, reveal, sound, toggleSound }: Props) 
       <svg viewBox="0 0 300 48" aria-hidden="true">
         <path d="M0 24H112M188 24H300M130 37L143 11M144 37L157 11M158 37L171 11" pathLength="1"/>
       </svg>
-      <h2>{phases[0][2]}</h2>
+      <h2>{operation}</h2>
       <p className="label">Sujan S · Software developer</p>
     </div>}
     {step > 0 && step < 4 && <div key={step} className="atlas-caption">

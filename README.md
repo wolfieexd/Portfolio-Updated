@@ -1,10 +1,18 @@
-# Operation SS-001
+# Sujan S · Personnel briefing
 
 Sujan S’s developer portfolio. Joint Intelligence Command is a fictional visual identity. The map marks Chennai at city level and the opening uses local graphics. There is no location request, live tracking, biometric analysis or government affiliation.
 
 ## Run locally
 
-Use Node.js 22.14+ and npm. Install with `npm ci`, then start `npm run dev`. Run `npm run lint` and `npm run build` before release. Serve the compiled site with `npm run preview`. Vercel can use its Vite preset with the `dist` output directory. No server routes are required.
+Use Node.js 22.14+ and npm. Install with `npm ci`, then start `npm run dev`. Run `npm run lint` and `npm run build` before release. Serve the compiled site with `npm run preview`. Vercel can use its Vite preset with the `dist` output directory and the root `api` folder.
+
+## Private personnel configuration
+
+- Locally, set `PERSONNEL_BIRTH_DATE` to the private calendar date in `YYYY-MM-DD` format in the ignored root `.env.local`. Restart Vite after changes. Never prefix this variable with `VITE_`, add it to public assets or commit its value.
+- In Vercel, open the portfolio project's Settings → Environment Variables. Add the same server-only variable as Sensitive for the intended environments (Preview and/or Production). Deploy from the repository root once after configuration. Uploading only `dist` cannot run the function.
+- `GET /api/identity` calculates completed age on the server and returns only public fields with caching disabled. Never pass dates in the URL. The operation and subject IDs share the same age-based code. Both are null when the private date is missing or invalid. The ID intentionally discloses current age; observing annual changes may reveal the birthday.
+- The client refreshes at midnight in Asia/Kolkata and catches up when the tab resumes. An unavailable endpoint leaves the age unset and retries with backoff. No annual builds or edits are necessary. The revision and engineering phase follow the IST calendar; phase counts calendar years since 2023 inclusive, not employment tenure.
+- The main page and the separate `telegram-received.html` entry each use one `PersonnelProvider`. Use `<SubjectId/>` for personnel labels and `useOperationLabel()` for the opening, browser title and footer. Keep the static HTML and social preview free of age-based IDs.
 
 ## Interface
 
@@ -23,7 +31,7 @@ Edit project records in `src/projects.ts` and other portfolio data in `src/data.
 
 ## Asset credits
 
-- The original fixed-angle processor illustration in `public/ss001-module.svg` shares a 640 × 390 coordinate system with six interactive ports in `TechnicalCore.tsx`. Selection lives in HTML controls; no WebGL context or 3D library is required.
+- The original fixed-angle processor illustration in `public/processor-module.svg` shares a 640 × 390 coordinate system with six interactive ports in `TechnicalCore.tsx`. Selection lives in HTML controls; no WebGL context or 3D library is required.
 - Barlow Condensed and IBM Plex Sans/Mono Latin WOFF2 subsets via Fontsource. OFL notices are included in `public`.
 - [EOxCloudless](https://cloudless.eox.at/) by EOX IT Services GmbH (Contains modified Copernicus Sentinel data 2016), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The local atlas uses the 2016 `s2cloudless` WMS layer, cropped, color graded, overlaid with boundaries and encoded as WebP at two resolutions. The globe is an orthographic projection centered at 75° E / 16° N with added lighting and graticule. For flat images, use EPSG:4326 with the exact west/south/east/north extents in `atlas.ts` and keep the mobile crops identical.
 - [Natural Earth](https://www.naturalearthdata.com/) public domain borders and state boundaries, including world-atlas country geometry. The local fallback orbital SVG uses world-atlas coastlines and graticules rendered with D3 Geo.

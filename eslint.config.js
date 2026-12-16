@@ -7,6 +7,11 @@ import tseslint from 'typescript-eslint'
 export default defineConfig([
   globalIgnores(['dist/**', 'vite.config.d.ts']),
   {
+    files: ['api/**/*.ts', 'shared/**/*.ts', 'vite.config.ts'],
+    extends: [js.configs.recommended, tseslint.configs.recommended],
+    languageOptions: { globals: globals.node },
+  },
+  {
     files: ['src/**/*.{ts,tsx}'],
     extends: [js.configs.recommended, tseslint.configs.recommended],
     languageOptions: {

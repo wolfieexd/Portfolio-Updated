@@ -1,6 +1,7 @@
 import { ArrowDownRight } from 'lucide-react'
 import { projects } from '../data'
 import Module from './Module'
+import { SubjectId } from '../Personnel'
 import './assessment.css'
 
 function RecordMark({ id }: { id: string }) {
@@ -36,7 +37,7 @@ function RecordMark({ id }: { id: string }) {
 export function Assessment() {
   return <Module index={1}>
     <dl className="subject-facts">
-      <div><dt>Subject</dt><dd>Sujan S · SS-001</dd></div>
+      <div><dt>Subject</dt><dd>Sujan S · <span className="subject-code"><SubjectId/></span></dd></div>
       <div><dt>Program</dt><dd>B.Tech, CSE</dd></div>
       <div><dt>Campus</dt><dd>SRM Ramapuram</dd></div>
       <div><dt>Period</dt><dd>2023 – 2027</dd></div>

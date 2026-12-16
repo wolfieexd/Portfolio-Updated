@@ -3,6 +3,7 @@ import { ArrowDown, ArrowUpRight, FolderOpen, Github, Linkedin, LocateFixed, Mai
 import { disciplines, github, linkedin, modules, number, projects } from '../data'
 import { CapabilitySymbol } from './Signals'
 import CommandClock from './CommandClock'
+import { SubjectId, useIdentity } from '../Personnel'
 import './briefing.css'
 
 const smallPortrait = new URL('../../assets/sujan-384.webp', import.meta.url).href
@@ -37,10 +38,17 @@ function Portrait() {
 }
 
 function IntelligenceRail() {
+  const identity = useIdentity()
   return <aside className="intel-rail" aria-label="Subject identification">
     <div className="identifier">
-      Subject ID<strong>SS-001</strong>
+      Subject ID<strong><SubjectId/></strong>
     </div>
+    <dl className="dossier-meta">
+      <div><dt>Dossier revision</dt><dd>{identity.dossierRevision}</dd></div>
+      <div><dt>Career phase</dt><dd>{identity.careerPhase}</dd></div>
+      <div><dt>Record established</dt><dd>{identity.recordEstablished}</dd></div>
+      <div><dt>Subject status</dt><dd>{identity.subjectStatus}</dd></div>
+    </dl>
     <nav aria-label="Personnel records">
       {[1,2,3,4,5,6,7,8].map(index =>
         <a key={index} href={'#'+modules[index][0]}><span>{number(index)}</span>{index===1 ? 'Assessment' : index===8 ? 'Résumé' : modules[index][2]}</a>)}
@@ -139,7 +147,9 @@ function StatusBar({ playing }: { playing: boolean }) {
   </div>
 }
 
-export default function Briefing({playing, selectSkill}: {playing: boolean; selectSkill: (index: number) => void}) {
+type BriefingProps = {playing: boolean; selectSkill: (index: number) => void}
+
+export default function Briefing({playing, selectSkill}: BriefingProps) {
   return <section id="briefing" className={playing ? 'standby' : 'acquiring'} aria-label="Personnel briefing">
     <div className="subject-visual">
       <Portrait/>

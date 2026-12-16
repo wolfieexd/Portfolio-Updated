@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type KeyboardEvent as ReactKeyboardEvent, type MouseEvent as ReactMouseEvent } from 'react'
 import { Menu, RotateCcw, Search, Volume2, VolumeX, X } from 'lucide-react'
 import { github, linkedin, modules, number, projects, resume } from '../data'
+import { SubjectId } from '../Personnel'
 
 type AudioControl = { sound: AudioContext | null; toggleSound: () => void }
 
@@ -136,7 +137,7 @@ export default function Command({ replay, sound, toggleSound, playing, revisit }
     <div className="shell row">
       <div className="row">
         <a className="brand row" href="#briefing"><img src="/favicon.svg" width="30" height="30" alt=""/><span>Joint&nbsp;Intelligence Command</span></a>
-        <span className="label module"><span>SS-001</span> / {number(active)} &nbsp;{modules[active][1]}</span>
+        <span className="label module"><span title="Subject ID"><SubjectId/></span> / {number(active)} &nbsp;{modules[active][1]}</span>
       </div>
       <div className="tools row">
         <SoundButton sound={sound} toggleSound={toggleSound}/>

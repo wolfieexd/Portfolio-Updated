@@ -34,6 +34,7 @@
 }
 #profile .subject-facts>div:first-child {border-top:1px solid var(--field)}
 #profile dt {color:var(--hud);font-size:clamp(12px,.75em,14px)}
+.subject-code {display:inline-block;min-width:6ch;white-space:nowrap;font-variant-numeric:tabular-nums}
 .assessment,.linked-records {grid-row:1/3}
 .assessment {
   grid-column:2;

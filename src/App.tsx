@@ -7,6 +7,7 @@ import { Assessment, Capabilities } from './components/Archive'
 import { Archive } from './components/ProjectBriefing'
 import Records from './components/Records'
 import Contact from './components/Contact'
+import { useOperationLabel } from './Personnel'
 import './records.css'
 
 function scrollToProject() {
@@ -16,21 +17,29 @@ function scrollToProject() {
   document.querySelector<HTMLElement>(compact ? '.operation' : '.operations a[aria-current]')?.focus({preventScroll:true})
 }
 
+const introKey = 'portfolio.intro'
+
 function shouldPlay() {
   try {
-    return !location.hash && !sessionStorage.getItem('ss001.intro') && !matchMedia('(prefers-reduced-motion: reduce)').matches
+    return !location.hash && !sessionStorage.getItem(introKey) && !matchMedia('(prefers-reduced-motion: reduce)').matches
   } catch {
     return false
   }
 }
 
 export default function App() {
+  const operation = useOperationLabel()
+  useEffect(() => {
+    const title = document.title
+    document.title = title+' • '+operation
+    return () => { document.title = title }
+  }, [operation])
   const [playing, setPlaying] = useState(shouldPlay)
   const [revealed, setRevealed] = useState(false)
   const [sound, setSound] = useState<AudioContext | null>(null)
   useEffect(() => {
     if (!playing) return
-    try { sessionStorage.setItem('ss001.intro','seen') } catch { setPlaying(false) }
+    try { sessionStorage.setItem(introKey,'seen') } catch { setPlaying(false) }
   }, [playing])
   const reveal = useCallback(() => setRevealed(true), [])
   const finish = useCallback(() => {
@@ -90,7 +99,7 @@ export default function App() {
     </main>
     <footer className="shell between row">
       <div>
-        <span>Operation SS-001 · Sujan S · No government affiliation</span>
+        <span>{operation} · Sujan S · No government affiliation</span>
         <p id="imagery">Satellite imagery: <a href="https://cloudless.eox.at/" target="_blank" rel="noreferrer">EOX IT Services GmbH</a> · Modified Copernicus Sentinel data 2016 · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noreferrer">CC BY 4.0</a></p>
       </div>
       <a className="label" href="#briefing">Back to top ↑</a>

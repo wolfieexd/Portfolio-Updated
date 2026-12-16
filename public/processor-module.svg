@@ -106,9 +106,8 @@
   <path d="M189 145 302 206H338L451 145" stroke="#f8fdeb" stroke-width="1.7"/>
   <path d="M193 150 302 209H338L447 150" stroke="#080f0a" stroke-width="1.5"/>
   <path d="M152 185 305 267H335L488 185" stroke="#aab9a3" stroke-width="1.4"/>
-  <g transform="matrix(1 .53 -1 .53 320 136)" fill="#2a332c">
-    <path d="M-48 -51H-33L-48 -36Z"/>
-    <path transform="translate(-48 -14)" d="M0 0H16V7H6V12H16V29H0V22H10V18H0ZM20 0H36V7H26V12H36V29H20V22H30V18H20ZM40 12H51V18H40ZM55 0H71V29H55ZM61 6V23H65V6ZM75 0H91V29H75ZM81 6V23H85V6ZM95 3 104 0V29H98V7L95 8Z" fill-rule="evenodd"/>
+  <g transform="matrix(1 .53 -1 .53 320 136)">
+    <path d="M-48 -51H-33L-48 -36Z" fill="#2a332c"/>
     <path d="M-47 24H54" stroke="#505950" stroke-width="2"/>
   </g>
 </svg>

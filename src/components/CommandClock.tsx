@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react'
+import { timeZone } from '../../shared/identity'
 
 const chennaiTime = new Intl.DateTimeFormat('en-GB', {
-  timeZone: 'Asia/Kolkata',
+  timeZone,
   hourCycle: 'h23',
   hour: '2-digit',
   minute: '2-digit',
